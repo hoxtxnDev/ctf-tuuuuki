@@ -11,8 +11,12 @@
 #include <openssl/evp.h>
 
 
-uint8_t ctext[16] = {0xe3, 0xac, 0xb4, 0x23, 0x12, 0xea, 0x23, 0x5c,
-                     0x1a, 0x18, 0xc5, 0x71, 0xb4, 0x1b, 0x1e, 0x7f};
+uint8_t ctext[48] = {0x1f, 0x83, 0x83, 0xfb, 0x31, 0x48, 0x7a, 0xf6,
+                     0x1d, 0xb8, 0x8b, 0xa5, 0x55, 0x84, 0x4b, 0xf5,
+                     0x21, 0x5e, 0xf2, 0x42, 0x2e, 0x1c, 0xd9, 0x37,
+                     0x65, 0x9a, 0xa9, 0xfb, 0xf3, 0xd2, 0xb8, 0xc3,
+                     0x99, 0x02, 0x27, 0x3a, 0x14, 0x66, 0xf6, 0x7f,
+                     0x4f, 0x08, 0x9b, 0x3c, 0x4e, 0x50, 0xb1, 0x2d};
 
 uint8_t ukey[16];
 
@@ -305,7 +309,7 @@ int main(void) {
 
     }
 
-    char flag[17];
+    char flag[49];
     int outlen = 0, tmplen = 0;
 
     EVP_CIPHER_CTX *ctx = EVP_CIPHER_CTX_new();
@@ -321,10 +325,10 @@ int main(void) {
         return 1;
     }
 
-    // Disable padding (single AES block)
+    // Disable padding (la flag se rellena con NUL hasta un multiplo de 16 bytes)
     EVP_CIPHER_CTX_set_padding(ctx, 0);
 
-    if (!EVP_DecryptUpdate(ctx, (unsigned char *)flag, &outlen, ctext, 16)) {
+    if (!EVP_DecryptUpdate(ctx, (unsigned char *)flag, &outlen, ctext, sizeof(ctext))) {
         fprintf(stderr, "DecryptUpdate failed\n");
         EVP_CIPHER_CTX_free(ctx);
         return 1;
@@ -337,7 +341,7 @@ int main(void) {
     }
 
     outlen += tmplen;
-    flag[16] = '\0';
+    flag[sizeof(ctext)] = '\0';
 
     printf("Decrypted flag: %s\n", flag);
 

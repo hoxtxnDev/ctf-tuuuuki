@@ -1,80 +1,29 @@
 ## qr-decomp
 
-Este desafío utiliza la [Descomposición QR de una matriz](https://en.wikipedia.org/wiki/QR_decomposition) para dividir una matriz de 4x4 en dos matrices ($Q$ y $R$). La cadena original de 16 caracteres se codificó en las filas de la matriz 4x4 antes de la descomposición.
+Este desafío utiliza la [Descomposición QR de una matriz](https://en.wikipedia.org/wiki/QR_decomposition) para dividir una matriz de 4x4 en dos matrices ($Q$ y $R$). Los 16 caracteres de la flag se codifican por filas (en ASCII) en la matriz $M$ antes de la descomposición.
 
-Al escanear el código QR 1 se observa este texto:
+El código QR 1 solo explica la idea (`M -> Q * R`).
 
-    M4x4 = [f, l, a, g; h, e, r, e; ....]
-    
-    # Decompose
-    M -> Q * R
-    
-    # Have fun solving and come play the CTF!
-    
-
-Al ensamblar las dos mitades de los códigos QR 2a y 2b se obtiene la matriz ortogonal $Q$:
+Al ensamblar las dos mitades 2a (esquinas) y 2b (cruz central) se obtiene un QR con la matriz ortogonal $Q$:
 
     Q =
-    
-    [-0.32820 -0.62265 -0.39184 -0.59250]
-    
-    [-0.54864 -0.28005 -0.23323  0.75245]
-    
-    [-0.59272  0.71762 -0.26842 -0.24829]
-    
-    [-0.48985 -0.13750  0.84854 -0.14533]
-    
+    [-0.36408  0.91687 -0.12204  0.10905]
+    [-0.65856 -0.12950  0.51801 -0.53027]
+    [-0.58361 -0.34020 -0.73140  0.09339]
+    [-0.30519 -0.16382  0.42641  0.83558]
 
-Al ensamblar las dos mitades de los códigos QR 3a y 3b se obtiene la matriz triangular superior $R$:
+Al ensamblar las mitades 3a (triángulo inferior) y 3b (triángulo superior) se obtiene la matriz triangular superior $R$:
 
     R =
-    
-    [-204.14 -197.54 -198.34 -227.74]
-    
-    [      0 -30.781 -19.158 -44.922]
-    
-    [      0       0  17.924  2.4209]
-    
-    [      0       0       0 -35.835]
+    [-186.77 -176.07 -152.44 -155.45]
+    [      0  22.791  30.126  10.961]
+    [      0       0  33.796  56.303]
+    [      0       0       0  66.235]
 
+Multiplica $Q \times R$, redondea al entero más cercano y convierte los 16 valores ASCII a texto. Con Python:
 
-Multiplica ambas matrices ($Q \times R$) para recuperar los valores ASCII de la matriz original (cuya flag oficial estandarizada en el repositorio es `DUOC{producto_matricial_ortogonal_64928}`):
+    import numpy as np
+    M = np.rint(Q @ R).astype(int)
+    print("".join(map(chr, M.flatten())))
 
-
-    bmenrigh@omicron ~ $ gp -q
-    
-    GP/PARI> \p 5
-       realprecision = 19 significant digits (5 digits displayed)
-    
-    GP/PARI> q = [-0.32820, -0.62265, -0.39184, -0.59250; -0.54864, -0.28005, -0.23323, 0.75245; -0.59272, 0.71762, -0.26842, -0.24829; -0.48985, -0.13750, 0.84854, -0.14533]
-    
-    [-0.32820 -0.62265 -0.39184 -0.59250]
-    
-    [-0.54864 -0.28005 -0.23323  0.75245]
-    
-    [-0.59272  0.71762 -0.26842 -0.24829]
-    
-    [-0.48985 -0.13750  0.84854 -0.14533]
-    
-    GP/PARI> r = [-204.14, -197.54, -198.34, -227.74; 0, -30.781, -19.158, -44.922; 0, 0, 17.924, 2.4209; 0, 0, 0, -35.835]
-    
-    [-204.14 -197.54 -198.34 -227.74]
-    
-    [      0 -30.781 -19.158 -44.922]
-    
-    [      0       0  17.924  2.4209]
-    
-    [      0       0       0 -35.835]
-    
-    GP/PARI> round(q * r)
-                                                                                    [ 67  84  70 123]
-    [112 117 110 110]
-    
-    [121  95  99 111]
-    
-    [100 101 115 125]
-    
-    GP/PARI> strchr([67, 84, 70, 123, 112, 117, 110, 110, 121, 95, 99, 111, 100, 101, 115, 125])
-    "DUOC{producto_matricial_ortogonal_64928}"
-
-![terminal](gp_pari.png)
+Resultado: `DUOC{qr_m_64928}`

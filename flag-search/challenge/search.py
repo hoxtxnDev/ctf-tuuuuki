@@ -142,7 +142,7 @@ def check_key(key, checks):
     print(f"Key passed all {c} checks")
 
     aes = AES.new(key_bytes, AES.MODE_ECB)
-    enc_flag = aes.encrypt(flag_bytes)
+    enc_flag = aes.encrypt(flag_bytes + b'\0' * (-len(flag_bytes) % 16))
     print(f"Encrypted flag: {enc_flag.hex()}")
 
 

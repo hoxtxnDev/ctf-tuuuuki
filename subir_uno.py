@@ -1,9 +1,11 @@
 import requests
 import re
+import os
+import getpass
 
 CTFD_URL = "http://192.168.100.121"
-USERNAME = "lalalisa"
-PASSWORD = "lalalisa"
+USERNAME = os.environ.get("CTFD_USER") or input("Usuario CTFd: ")
+PASSWORD = os.environ.get("CTFD_PASSWORD") or getpass.getpass("Contraseña CTFd: ")
 
 CARPETA = "subprime"
 NOMBRE = "Subprime"

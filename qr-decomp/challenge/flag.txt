@@ -1,4 +1,4 @@
-"DUOC{producto_matricial_ortogonal_64928}"
+"DUOC{qr_m_64928}"
 
 CTF{
 punn

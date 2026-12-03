@@ -69,7 +69,7 @@ FLAG_MAPPING = {
     ),
     "crossworthy": (
         "CTF{bugbounty}",
-        "DUOC{recompensa_vulnerabilidad_53918}",
+        "DUOC{bugbounty_53918}",
         True,
         [],
     ),
@@ -279,7 +279,7 @@ FLAG_MAPPING = {
     ),
     "qr-decomp": (
         "CTF{punny_codes}",
-        "DUOC{producto_matricial_ortogonal_64928}",
+        "DUOC{qr_m_64928}",
         True,
         ["qr-decomp/challenge/flag.txt", "qr-decomp/solution/README.md"],
     ),
